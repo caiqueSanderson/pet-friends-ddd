@@ -1,0 +1,19 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Pet' Aggregate" <<Rectangle>> {
+	class Pet <<(A,#fffab8) Aggregate Root>> {
+		PetId id
+		String nome
+		String especie
+		String raca
+		int idade
+	}
+	class PetId <<(V,DarkSeaGreen) Value Object>> {
+		int value
+	}
+}
+
+
+@enduml

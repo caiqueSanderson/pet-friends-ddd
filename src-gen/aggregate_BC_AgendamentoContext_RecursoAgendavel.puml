@@ -1,0 +1,20 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'RecursoAgendavel' Aggregate" <<Rectangle>> {
+	class RecursoAgendavel <<(A,#fffab8) Aggregate Root>> {
+		RecursoId id
+		String tipoRecurso
+		Disponibilidade disponibilidade
+	}
+	class RecursoId <<(V,DarkSeaGreen) Value Object>> {
+		int value
+	}
+	class Disponibilidade <<(V,DarkSeaGreen) Value Object>> {
+		List<DateTime> horariosLivres
+	}
+}
+
+
+@enduml

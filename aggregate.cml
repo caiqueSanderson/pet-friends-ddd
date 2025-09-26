@@ -1,0 +1,63 @@
+// ===========================
+// Bounded Context: Agendamento
+// ===========================
+BoundedContext AgendamentoContext {
+  domainVisionStatement "Gerencia o agendamento de serviços como consultas, banho, tosa e passeios."
+
+  // ===========================
+  // Aggregate: Agendamento
+  // ===========================
+  Aggregate Agendamento {
+    Entity Agendamento {
+      aggregateRoot
+      AgendamentoId id
+      DateTime dataHora
+      String status
+      Cliente cliente
+      Pet pet
+      RecursoAgendavel recurso
+    }
+
+    ValueObject AgendamentoId {
+      int value key
+    }
+  }
+
+  // ===========================
+  // Aggregate: RecursoAgendavel
+  // ===========================
+  Aggregate RecursoAgendavel {
+    Entity RecursoAgendavel {
+      aggregateRoot
+      RecursoId id
+      String tipoRecurso
+      Disponibilidade disponibilidade
+    }
+
+    ValueObject RecursoId {
+      int value key
+    }
+
+    ValueObject Disponibilidade {
+      List<DateTime> horariosLivres
+    }
+  }
+
+  // ===========================
+  // Aggregate: Pet
+  // ===========================
+  Aggregate Pet {
+    Entity Pet {
+      aggregateRoot
+      PetId id
+      String nome
+      String especie
+      String raca
+      int idade
+    }
+
+    ValueObject PetId {
+      int value key
+    }
+  }
+}

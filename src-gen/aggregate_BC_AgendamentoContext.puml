@@ -1,0 +1,45 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Agendamento' Aggregate" <<Rectangle>> {
+	class Agendamento <<(A,#fffab8) Aggregate Root>> {
+		AgendamentoId id
+		DateTime dataHora
+		String status
+		Cliente cliente
+		Pet pet
+		RecursoAgendavel recurso
+	}
+	class AgendamentoId <<(V,DarkSeaGreen) Value Object>> {
+		int value
+	}
+}
+package "'RecursoAgendavel' Aggregate" <<Rectangle>> {
+	class RecursoAgendavel <<(A,#fffab8) Aggregate Root>> {
+		RecursoId id
+		String tipoRecurso
+		Disponibilidade disponibilidade
+	}
+	class RecursoId <<(V,DarkSeaGreen) Value Object>> {
+		int value
+	}
+	class Disponibilidade <<(V,DarkSeaGreen) Value Object>> {
+		List<DateTime> horariosLivres
+	}
+}
+package "'Pet' Aggregate" <<Rectangle>> {
+	class Pet <<(A,#fffab8) Aggregate Root>> {
+		PetId id
+		String nome
+		String especie
+		String raca
+		int idade
+	}
+	class PetId <<(V,DarkSeaGreen) Value Object>> {
+		int value
+	}
+}
+
+
+@enduml
