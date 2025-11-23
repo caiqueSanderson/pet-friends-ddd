@@ -1,5 +1,6 @@
 package com.infnet.pet_friends.domain.shared;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -13,5 +14,5 @@ public abstract class DomainEvent {
     }
 
     public UUID getEventId() { return eventId; }
-    public LocalDateTime getOccurredOn() { return occurredOn; }
+    public LocalDateTime occurredOn() { return occurredOn; }
 }
